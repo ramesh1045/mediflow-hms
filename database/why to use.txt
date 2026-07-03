@@ -1,0 +1,237 @@
+# MediFlow HMS - Database Folder Structure Guide
+
+## Purpose
+
+The `database` folder contains all database-related resources required to build, maintain, upgrade, and deploy the MediFlow HMS database.
+
+---
+
+# Folder Structure
+
+```text
+database/
+├── schema/
+├── migrations/
+├── seeds/
+└── backups/
+```
+
+---
+
+# 1. schema/
+
+## English
+
+The `schema` folder contains the main SQL scripts used to create the database structure.
+
+It includes:
+
+* Database creation
+* Tables
+* Primary Keys
+* Foreign Keys
+* Constraints
+* Indexes
+* Views (if required)
+
+Every module has its own SQL file.
+
+Examples:
+
+* 001_database.sql
+* 002_authentication.sql
+* 003_hospital.sql
+* 004_department.sql
+* 005_doctor.sql
+
+The schema folder is the foundation of the entire database.
+
+## தமிழ்
+
+`schema` folder-ல் database-ஐ உருவாக்க தேவையான அனைத்து SQL scripts-உம் இருக்கும்.
+
+இதில்:
+
+* Database Create Script
+* Tables
+* Primary Keys
+* Foreign Keys
+* Constraints
+* Indexes
+
+ஒவ்வொரு module-க்கும் தனி SQL file இருக்கும்.
+
+உதாரணம்:
+
+* Authentication
+* Hospital
+* Doctor
+* Patient
+
+புதிய project setup செய்யும்போது முதலில் இந்த folder-ல இருக்கும் SQL files run செய்யப்படும்.
+
+---
+
+# 2. migrations/
+
+## English
+
+The `migrations` folder stores incremental database changes after the application is deployed.
+
+Examples:
+
+* Add new column
+* Rename table
+* Modify data type
+* Add new index
+* Add foreign key
+
+Migration files are version-controlled.
+
+Example:
+
+20260705_add_patient_blood_group.sql
+
+## தமிழ்
+
+Application live ஆன பிறகு database-ல் மாற்றங்கள் செய்ய வேண்டியிருந்தால், அந்த SQL files இந்த folder-ல் வைக்கப்படும்.
+
+உதாரணம்:
+
+* புதிய column சேர்த்தல்
+* Table rename
+* Data type மாற்றுதல்
+* Index சேர்த்தல்
+
+Database-ஐ நேரடியாக edit செய்யாமல் migration files மூலம் update செய்வது enterprise standard.
+
+---
+
+# 3. seeds/
+
+## English
+
+The `seeds` folder contains default or initial data required for the application.
+
+Examples:
+
+* Admin User
+* Roles
+* Permissions
+* Departments
+* Blood Groups
+* Countries
+* States
+
+Seed scripts help initialize the application with required master data.
+
+## தமிழ்
+
+Application run ஆக தேவையான default data இந்த folder-ல் இருக்கும்.
+
+உதாரணம்:
+
+* Admin User
+* Roles
+* Permissions
+* Departments
+* Countries
+* States
+
+ஒவ்வொரு புதிய installation-க்கும் seed scripts run செய்து ஆரம்ப data insert செய்யலாம்.
+
+---
+
+# 4. backups/
+
+## English
+
+The `backups` folder stores exported database backup files.
+
+Examples:
+
+* Daily Backup
+* Weekly Backup
+* Monthly Backup
+
+Backup files are useful for disaster recovery and data restoration.
+
+## தமிழ்
+
+Database backup files இந்த folder-ல் சேமிக்கப்படும்.
+
+உதாரணம்:
+
+* Daily Backup
+* Weekly Backup
+* Monthly Backup
+
+Database crash அல்லது data loss ஏற்பட்டால் backup மூலம் restore செய்யலாம்.
+
+---
+
+# Development Workflow
+
+```text
+Step 1
+Create Database
+
+↓
+
+Step 2
+Run Schema Files
+
+↓
+
+Step 3
+Run Seed Files
+
+↓
+
+Step 4
+Develop Application
+
+↓
+
+Step 5
+Database Changes → Migration Files
+
+↓
+
+Step 6
+Periodic Database Backups
+```
+
+---
+
+# Example
+
+Suppose a new hospital installs MediFlow HMS.
+
+The process will be:
+
+1. Create the database.
+2. Run all files inside `schema/`.
+3. Run all files inside `seeds/`.
+4. Login using the default admin account.
+5. Configure hospital settings.
+6. Start using the application.
+
+If later a new feature requires a database change:
+
+* Create a new SQL file in `migrations/`.
+* Execute the migration.
+* Do not modify old schema files.
+
+Regular backups should be stored in the `backups/` folder for recovery purposes.
+
+---
+
+# Summary
+
+| Folder     | Purpose                                                 |
+| ---------- | ------------------------------------------------------- |
+| schema     | Database structure (tables, keys, constraints, indexes) |
+| migrations | Database updates after deployment                       |
+| seeds      | Default/master data insertion                           |
+| backups    | Database backup and recovery files                      |
